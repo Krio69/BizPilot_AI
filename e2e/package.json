@@ -1,0 +1,6 @@
+{
+  "name": "bizpilot-e2e",
+  "private": true,
+  "scripts": { "test": "node run.js" },
+  "devDependencies": { "axe-core": "^4.10.0", "playwright-core": "^1.50.0" }
+}
