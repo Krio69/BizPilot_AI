@@ -1,5 +1,11 @@
 # Changelog
 
+## Vercel deployment fixes
+- Debug pages off and HTTPS handled correctly on Vercel; Vercel hostnames accepted automatically.
+- PostgreSQL (Neon) required on Vercel; rate limits stored in the database.
+- Page refresh and security headers for the frontend; Nepali PDF font bundled; unused pandas removed.
+- Setup steps in documentation/VERCEL_DEPLOYMENT.md.
+
 ## 2026-12-24: Nepali interface and form errors
 - English / नेपाली switch on the sign-in screen and in the top bar. The translations have not been checked by a native-speaker reviewer.
 - In Nepali, the AI advisor is asked to reply in Nepali.

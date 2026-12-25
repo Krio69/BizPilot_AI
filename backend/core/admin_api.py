@@ -3,6 +3,7 @@ import os
 from datetime import timedelta
 
 from django.contrib.auth.models import User
+from django.core.cache import cache
 from django.db import connection, transaction
 from django.db.models import Count, Q, Sum
 from django.utils import timezone
@@ -151,6 +152,10 @@ def health(request):
             cursor.execute("SELECT 1")
     except Exception:
         return Response({"status": "error", "database": "unavailable"}, status=503)
+    try:
+        cache.set("health", 1, 30)  # fails if the database cache table was never created
+    except Exception:
+        return Response({"status": "error", "database": "ok", "cache": "unavailable"}, status=503)
     data = {"status": "ok", "database": "ok"}
     if request.user.is_authenticated and request.user.is_staff:
         data.update(engine=connection.vendor, ai_configured=bool(os.getenv("GEMINI_API_KEY")),

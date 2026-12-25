@@ -1,0 +1,15 @@
+# Only matters when deploying from this folder with the Vercel CLI; Git deploys already skip ignored files.
+.env
+.env.*
+.venv
+.venv_old
+*.sqlite3
+node_modules
+/frontend/dist
+/backups
+/data
+/documentation
+/e2e
+/BizPilot_Presentation
+*.pptx
+*.zip

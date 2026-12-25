@@ -1,6 +1,7 @@
 """PDF rendering with ReportLab."""
 import io
 import os
+from pathlib import Path
 from xml.sax.saxutils import escape
 
 from django.utils import timezone
@@ -20,7 +21,9 @@ NAVY = colors.HexColor("#101d36")
 def _fonts():
     """Use a Unicode font when one is installed so Nepali names are not lost."""
     candidates = [os.getenv("PDF_FONT_PATH", ""), r"C:\Windows\Fonts\Nirmala.ttf", r"C:\Windows\Fonts\Nirmala.ttc",
-                  "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"]
+                  "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",
+                  # Shipped with the app for hosts that have no Devanagari font, such as Vercel.
+                  str(Path(__file__).parent / "fonts" / "NotoSansDevanagari.ttf")]
     for path in candidates:
         if path and os.path.exists(path):
             try:

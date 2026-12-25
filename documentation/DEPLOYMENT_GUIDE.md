@@ -1,6 +1,6 @@
 # Deployment
 
-Nothing has been deployed. Production mode was tested only on Windows with SQLite and waitress; PostgreSQL, Linux and a real HTTPS proxy are untested.
+For Vercel with Neon, see [VERCEL_DEPLOYMENT.md](VERCEL_DEPLOYMENT.md). The single-server setup below was tested only on Windows with SQLite and waitress; Linux and a real HTTPS proxy are untested.
 
 ## Suggested setup for a small budget
 One small virtual server: Caddy (automatic HTTPS) → waitress → Django, with PostgreSQL on the same machine. Compare current prices before choosing a provider. A Windows server works with the same commands.
